@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## [0.8.1] - 2026/12/13 02:12:57
+
+### Changed
+
+- pyproject to avoid  pyproject to avoid versioning tool only pyprojects
+- github versioning workflow to version 1.7.3
+
+
 ## [0.8.0] - 2026/10/04 16:39:39
 
 ### Added
