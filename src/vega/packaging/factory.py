@@ -136,9 +136,11 @@ def get_parser_from_path(path: str):
         path: path to the file to parse
 
     Returns:
-        vega.packaging.parser.abstract_parser.AbstractParser
+        An applicable file parser, or None for unsupported files and tool-only configs.
     """
     _, filename = os.path.split(path)
     parser_cls = get_parser_cls_by_filename(filename)
     if parser_cls:
-        return parser_cls(path)
+        parser = parser_cls(path)
+        if parser.is_applicable:
+            return parser

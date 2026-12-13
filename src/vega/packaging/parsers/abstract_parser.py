@@ -52,6 +52,11 @@ class AbstractFileParser:
         return os.path.exists(self.__path)
 
     @property
+    def is_applicable(self) -> bool:
+        """Whether this file's content belongs to the parser's supported format."""
+        return True
+
+    @property
     def content(self):
         """The contents of this pyproject.toml file"""
         if not self._content and self.exists:

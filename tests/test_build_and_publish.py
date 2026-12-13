@@ -301,7 +301,7 @@ def test_dockerfile_build_success(temp_docker_project):
     assert parser._build == "ghcr.io/testuser/test_docker_packaging:1.0.0"
 
 
-def test_dockerfile_build_without_registry(temp_docker_project):
+def test_dockerfile_build_without_registry(temp_docker_project, docker_home):
     """Test DockerFile.build() raises error without registry set"""
     dockerfile_path = os.path.join(temp_docker_project, "Dockerfile")
     parser = factory.get_parser_from_path(dockerfile_path)
@@ -401,7 +401,7 @@ def test_react_package_registry_property(temp_react_project):
     assert parser.registry == "https://npm.pkg.github.com"
 
 
-def test_dockerfile_registry_property(temp_docker_project):
+def test_dockerfile_registry_property(temp_docker_project, docker_home):
     """Test DockerFile registry getter and setter"""
     dockerfile_path = os.path.join(temp_docker_project, "Dockerfile")
     parser = factory.get_parser_from_path(dockerfile_path)
@@ -411,7 +411,7 @@ def test_dockerfile_registry_property(temp_docker_project):
     assert parser.registry == "ghcr.io/testuser"
 
 
-def test_dockerfile_registry_version_property(temp_docker_project):
+def test_dockerfile_registry_version_property(temp_docker_project, docker_home):
     """Test DockerFile registry_version getter and setter"""
     dockerfile_path = os.path.join(temp_docker_project, "Dockerfile")
     parser = factory.get_parser_from_path(dockerfile_path)
@@ -471,22 +471,19 @@ def test_dockerfile_version_uses_latest_semver_tag(temp_docker_project):
         assert parser.version == "1.10.0"
 
 
-def test_dockerfile_reads_registries_from_docker_config(temp_docker_project, tmp_path, monkeypatch):
+def test_dockerfile_reads_registries_from_docker_config(temp_docker_project, docker_home):
     """Test DockerFile reads configured registries from ~/.docker/config.json."""
     dockerfile_path = os.path.join(temp_docker_project, "Dockerfile")
     parser = factory.get_parser_from_path(dockerfile_path)
 
-    home_dir = tmp_path / "home"
-    docker_dir = home_dir / ".docker"
-    docker_dir.mkdir(parents=True)
+    docker_dir = docker_home / ".docker"
+    docker_dir.mkdir()
     (docker_dir / "config.json").write_text(json.dumps({
         "auths": {
             "ghcr.io": {},
             "registry.example.com": {},
         }
     }))
-    monkeypatch.setenv("HOME", str(home_dir))
-
     registries = parser._DockerFile__get_docker_repositories()
     assert registries == ["ghcr.io", "registry.example.com"]
 

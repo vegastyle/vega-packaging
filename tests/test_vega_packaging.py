@@ -333,7 +333,7 @@ def test_pyproject_parser(pyproject_path):
         assert content["project"]["version"] == "1.0.0"
 
 
-def test_dockerfile_parser(dockerfile_path):
+def test_dockerfile_parser(dockerfile_path, docker_home):
     """Tests that the Dockerfile parser works as expected"""
     dockerfile_parser = factory.get_parser_from_path(dockerfile_path)
     assert dockerfile_parser.FILENAME_REGEX.match("Dockerfile") is not None

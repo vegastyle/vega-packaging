@@ -25,6 +25,11 @@ class PyProject(abstract_parser.AbstractFileParser):
     BUILD_TYPE = const.BuildTypes.PYTHON
 
     @property
+    def is_applicable(self) -> bool:
+        """Exclude tool-only configs while keeping explicit package creation available."""
+        return not self.exists or "project" in self.content
+
+    @property
     def version(self) -> str:
         """The semantic version parsed from this file."""
         if not self._version:
